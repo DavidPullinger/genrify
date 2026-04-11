@@ -37,7 +37,7 @@ function callback(req: express.Request, res: express.Response) {
     new SpotifyAPIService().fetch_access_token(req.query.code as string).then((data) => {
         req.session.spotify_access_token = data.access_token;
         req.session.spotify_refresh_token = data.refresh_token;
-        res.redirect('http://localhost:5173');
+        res.redirect('http://127.0.0.1:5173');
     });
 }
 
